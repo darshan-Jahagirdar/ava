@@ -18,6 +18,14 @@ test.beforeEach(t => {
 	expectType<Context>(t.context);
 });
 
+test.cleanup(t => {
+	expectType<Context>(t.context);
+});
+
+test.cleanupEach(t => {
+	expectType<Context>(t.context);
+});
+
 // @ts-expect-error TS2769
 expectError(test('foo is bar', macro, 'bar')); // eslint-disable-line @typescript-eslint/no-confusing-void-expression
 

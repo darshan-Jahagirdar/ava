@@ -139,6 +139,36 @@ test('conditional chains preserve hook access when skipped', t => {
 	t.is(calls[1].metadata.skipped, undefined);
 });
 
+test('cleanup chains register before and always-after hooks', t => {
+	const {calls, chain} = createTestChain();
+
+	chain.cleanup('title', () => {});
+
+	t.is(calls.length, 2);
+	t.like(calls[0].metadata, {type: 'before', always: undefined});
+	t.like(calls[1].metadata, {type: 'after', always: true});
+});
+
+test('cleanupEach chains register beforeEach and always-afterEach hooks', t => {
+	const {calls, chain} = createTestChain();
+
+	chain.cleanupEach('title', () => {});
+
+	t.is(calls.length, 2);
+	t.like(calls[0].metadata, {type: 'beforeEach', always: undefined});
+	t.like(calls[1].metadata, {type: 'afterEach', always: true});
+});
+
+test('serial cleanup chains preserve serial metadata', t => {
+	const {calls, chain} = createTestChain();
+
+	chain.serial.cleanupEach('title', () => {});
+
+	t.is(calls.length, 2);
+	t.like(calls[0].metadata, {serial: true, type: 'beforeEach'});
+	t.like(calls[1].metadata, {serial: true, type: 'afterEach', always: true});
+});
+
 test('conditional chains preserve root macro and meta access when skipped', t => {
 	const {chain} = createTestChain();
 	const execFunction = () => {};
